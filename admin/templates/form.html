@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ titulo }}</h2>
+    <form method="POST">
+        
+        <h3 style="border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 0;">Dados do Aluno</h3>
+        
+        <label>Nome Completo:</label>
+        <input type="text" name="nome" value="{{ aluno.nome if aluno else '' }}" required {{ 'disabled' if readonly else '' }}>
+
+        <div class="grid">
+            <div>
+                <label>Data de Nascimento:</label>
+                <input type="date" name="data_nascimento" value="{{ aluno.data_nascimento if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+            </div>
+            <div>
+                <label>CPF ou Nº Certidão:</label>
+                <input type="text" name="cpf_certidao" placeholder="Apenas números" value="{{ aluno.cpf_certidao if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div>
+                <label>Telefone do Aluno (Contato):</label>
+                <input type="text" name="telefone_contato" placeholder="(XX) 9XXXX-XXXX" value="{{ aluno.telefone_contato if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+            </div>
+             <div>
+                <label>CEP:</label>
+                <input type="text" name="cep" value="{{ aluno.cep if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+            </div>
+        </div>
+        
+        <div class="grid">
+            <div style="grid-column: span 2;">
+                <label>Endereço Completo:</label>
+                <input type="text" name="endereco" value="{{ aluno.endereco if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+            </div>
+        </div>
+        <div class="grid">
+             <div>
+                <label>CEP:</label>
+                <input type="text" name="cep" value="{{ aluno.cep if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+            </div>
+        </div>
+
+        <h3 style="border-bottom: 1px solid #eee; padding-bottom: 5px;">Dados da Matrícula</h3>
+        <div class="grid">
+            <div>
+                <label>Instrumento:</label>
+                <select name="instrumento" required {{ 'disabled' if readonly else '' }}>
+                    {% for inst in ['Teclado', 'Violão', 'Bateria', 'Violino'] %}
+                        <option value="{{ inst }}" {% if aluno and aluno.instrumento == inst %}selected{% endif %}>{{ inst }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Dia da Aula:</label>
+                <select name="dia_aula" required {{ 'disabled' if readonly else '' }}>
+                    <option value="Terça" {% if aluno and aluno.dia_aula == 'Terça' %}selected{% endif %}>Terça-feira</option>
+                    <option value="Quinta" {% if aluno and aluno.dia_aula == 'Quinta' %}selected{% endif %}>Quinta-feira</option>
+                </select>
+            </div>
+            <div>
+                <label>Período:</label>
+                <select name="periodo" required {{ 'disabled' if readonly else '' }}>
+                    <option value="Matutino" {% if aluno and aluno.periodo == 'Matutino' %}selected{% endif %}>Matutino</option>
+                    <option value="Vespertino" {% if aluno and aluno.periodo == 'Vespertino' %}selected{% endif %}>Vespertino</option>
+                </select>
+            </div>
+        </div>
+
+        <h3 style="border-bottom: 1px solid #eee; padding-bottom: 5px;">Responsáveis</h3>
+        
+        <div style="background-color: #f9f9f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+            <label style="color: #007bff;">Responsável 1 (Principal)</label>
+            <div class="grid">
+                <div>
+                    <label>Nome:</label>
+                    <input type="text" name="resp1_nome" value="{{ aluno.resp1_nome if aluno else '' }}" required {{ 'disabled' if readonly else '' }}>
+                </div>
+                <div>
+                    <label>Telefone Pessoal:</label>
+                    <input type="text" name="resp1_tel" value="{{ aluno.resp1_tel if aluno else '' }}" required {{ 'disabled' if readonly else '' }}>
+                </div>
+            </div>
+            <div class="grid">
+                <div>
+                    <label>Local de Trabalho:</label>
+                    <input type="text" name="resp1_trabalho" value="{{ aluno.resp1_trabalho if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+                </div>
+                <div>
+                    <label>Telefone do Trabalho:</label>
+                    <input type="text" name="resp1_tel_trabalho" value="{{ aluno.resp1_tel_trabalho if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+                </div>
+            </div>
+        </div>
+
+        <div style="background-color: #f9f9f9; padding: 10px; border-radius: 5px;">
+            <label style="color: #6c757d;">Responsável 2 (Opcional)</label>
+            <div class="grid">
+                <div>
+                    <label>Nome:</label>
+                    <input type="text" name="resp2_nome" value="{{ aluno.resp2_nome if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+                </div>
+                <div>
+                    <label>Telefone Pessoal:</label>
+                    <input type="text" name="resp2_tel" value="{{ aluno.resp2_tel if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+                </div>
+            </div>
+            <div class="grid">
+                <div>
+                    <label>Local de Trabalho:</label>
+                    <input type="text" name="resp2_trabalho" value="{{ aluno.resp2_trabalho if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+                </div>
+                <div>
+                    <label>Telefone do Trabalho:</label>
+                    <input type="text" name="resp2_tel_trabalho" value="{{ aluno.resp2_tel_trabalho if aluno else '' }}" {{ 'disabled' if readonly else '' }}>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+            {% if not readonly %}
+                <button type="submit" class="btn btn-green" style="font-size: 1.1em; padding: 10px 20px;">💾 Salvar Ficha</button>
+            {% else %}
+                <a href="{{ url_for('editar_aluno', id=aluno.id) }}" class="btn">✏️ Editar Cadastro</a>
+                <a href="{{ url_for('deletar_aluno', id=aluno.id) }}" class="btn btn-red" onclick="return confirm('Tem certeza? A exclusão é permanente.');">🗑️ Excluir</a>
+            {% endif %}
+            <a href="{{ url_for('index') }}" class="btn" style="background: #6c757d;">Voltar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

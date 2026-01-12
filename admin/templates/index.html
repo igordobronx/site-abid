@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+        <h2>Alunos Matriculados</h2>
+        <form action="{{ url_for('index') }}" method="get" style="display: flex; gap: 5px;">
+            <input type="text" name="q" placeholder="Buscar aluno..." style="width: 200px; margin: 0;">
+            <button class="btn">Buscar</button>
+            {% if request.args.get('q') %}
+                <a href="{{ url_for('index') }}" class="btn btn-red">Limpar</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Instrumento</th>
+                <th>Dia/Período</th>
+                <th>Responsável Principal</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.instrumento }}</td>
+                <td>{{ aluno.dia_aula }} - {{ aluno.periodo }}</td>
+                <td>{{ aluno.resp1_nome }} <br><small>{{ aluno.resp1_tel }}</small></td>
+                <td>
+                    <a href="{{ url_for('ver_aluno', id=aluno.id) }}" class="btn" style="font-size: 0.8em;">Ver</a>
+                    <a href="{{ url_for('editar_aluno', id=aluno.id) }}" class="btn" style="font-size: 0.8em; background: #ffc107; color: #000;">Editar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align: center;">Nenhum aluno encontrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

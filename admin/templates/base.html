@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Escola de Música</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f4f4f9; }
+        header { background: #333; color: #fff; padding: 15px; border-radius: 5px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        a { text-decoration: none; color: #333; }
+        .btn { padding: 8px 15px; background: #007bff; color: white; border-radius: 4px; border: none; cursor: pointer; }
+        .btn-green { background: #28a745; }
+        .btn-red { background: #dc3545; }
+        .card { background: white; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ddd; }
+        input, select { padding: 8px; width: 100%; margin-bottom: 10px; box-sizing: border-box; }
+        label { font-weight: bold; font-size: 0.9em; display: block; margin-top: 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .nav-links a { color: white; margin-left: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎵 Gestão Escolar</h1>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Alunos</a>
+            <a href="{{ url_for('novo_aluno') }}">+ Nova Matrícula</a>
+            <a href="{{ url_for('exportar') }}">📊 Relatórios/Excel</a>
+        </div>
+    </header>
+    {% block content %}{% endblock %}
+</body>
+</html>

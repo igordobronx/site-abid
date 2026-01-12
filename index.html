@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABID - Associação Beneficente Irmãs Dorcas</title>
+    <meta name="description" content="Organização dedicada a ajudar aqueles que mais precisam por meio de ações solidárias e projetos comunitários em Anápolis, GO.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navegação -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="public/Abid-Logo.svg" alt="Logo ABID" class="logo-img">
+                    <span class="logo-text"></span>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="nav" id="mainNav">
+                    <a href="#inicio" class="nav-link">Início</a>
+                    <a href="#sobre" class="nav-link">Sobre</a>
+                    <a href="#projetos" class="nav-link">Projetos</a>
+                    <a href="#noticias" class="nav-link">Notícias</a>
+                    <a href="#galeria" class="nav-link">Galeria</a>
+                    <a href="#cursos" class="nav-link">Cursos</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </nav>
+                
+                <a href="#inscricao" class="btn btn-primary">Inscreva-se no CIBEA</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <!-- Adicionando carrossel de imagens no fundo -->
+            <div class="hero-carousel">
+                <div class="hero-slide active">
+                    <img src="public/imagens/capa-abid-carrossel.png" alt="capa abid">
+                </div>
+                <div class="hero-slide">
+                    <img src="public/imagens/capa-abid-carrossel-2.png" alt="capa carrossel abid 2">
+                </div>
+                <div class="hero-slide">
+                    <img src="public/imagens/crianças-img.jpg" alt="imagens de crianças">
+                </div>
+                <div class="hero-slide">
+                    <img src="#" alt="#">
+                </div>
+            </div>
+            <div class="hero-overlay"></div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Transformando Vidas Através da Solidariedade</h1>
+                    <p class="hero-subtitle">Há mais de 20 anos levando esperança e dignidade para a comunidade de Anápolis</p>
+                    <div class="hero-actions">
+                        <a href="#sobre" class="btn btn-primary btn-lg">Conheça Nosso Trabalho</a>
+                        <a href="#contato" class="btn btn-secondary btn-lg">Entre em Contato</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Indicadores do carrossel -->
+            <div class="hero-indicators">
+                <button class="indicator active" data-slide="0"></button>
+                <button class="indicator" data-slide="1"></button>
+                <button class="indicator" data-slide="2"></button>
+                <button class="indicator" data-slide="3"></button>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+         <!--
+        <section class="countdown-section" id="inscricao">
+            <div class="container">
+                <div class="countdown-card">
+                    <div class="countdown-content">
+                        <h2 class="countdown-title">CIBEA 2024</h2>
+                        <p class="countdown-subtitle">Centro Integrado Beneficente Educacional Assistencial</p>
+                        <p class="countdown-description">Participe do nosso evento anual de formação e capacitação</p>
+                        
+                        <div class="countdown" id="countdown">
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="days">00</span>
+                                <span class="countdown-label">Dias</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="hours">00</span>
+                                <span class="countdown-label">Horas</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="minutes">00</span>
+                                <span class="countdown-label">Minutos</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="seconds">00</span>
+                                <span class="countdown-label">Segundos</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#contato" class="btn btn-accent btn-lg">Garanta Sua Vaga</a>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- About Section -->
+        <section class="about-section" id="sobre">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Sobre a ABID</h2>
+                    <p class="section-subtitle">Conheça nossa história e missão</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img src="public/imagens/voluntarios-abid.png" alt="Voluntários ABID">
+                    </div>
+                    <div class="about-content">
+                        <h3>Quem Somos</h3>
+                        <p>A ABID - Associação Beneficente Irmãs Dorcas é uma organização sem fins lucrativos fundada em 2000, dedicada a promover o bem-estar social e a dignidade humana através de projetos educacionais, culturais e assistenciais.</p>
+                        
+                        <h3>Nossa Missão</h3>
+                        <p>Transformar vidas através da educação, cultura e assistência social, promovendo o desenvolvimento integral da comunidade de Anápolis e região.</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">20+</div>
+                                <div class="stat-label">Anos de História</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">500+</div>
+                                <div class="stat-label">Famílias Atendidas</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">15+</div>
+                                <div class="stat-label">Projetos Ativos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects-section" id="projetos">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nossos Projetos</h2>
+                    <p class="section-subtitle">Conheça as iniciativas que transformam vidas</p>
+                </div>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-icon">🎵</div>
+                        <h3 class="project-title">Aulas de Música</h3>
+                        <p class="project-description">Educação musical gratuita para crianças, desenvolvendo talentos e proporcionando cultura através da música.</p>
+                        <ul class="project-features">
+                            <li>Violão, teclado, violino, bateria e canto</li>
+                            <li>Teoria musical</li>
+                            <li>Apresentações culturais</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-icon">✂️</div>
+                        <h3 class="project-title">Curso de Corte e Costura</h3>
+                        <p class="project-description">Capacitação profissional em costura, gerando autonomia financeira e empreendedorismo para mulheres da comunidade.</p>
+                        <ul class="project-features">
+                            <li>Técnicas de costura</li>
+                            <li>Modelagem</li>
+                            <li>Geração de renda</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-icon">👴</div>
+                        <h3 class="project-title">Atividades para Idosos</h3>
+                        <p class="project-description">Programa de convivência e atividades para a terceira idade, promovendo saúde, bem-estar e socialização.</p>
+                        <ul class="project-features">
+                            <li>Atividades Musicais e sensoriais</li>
+                            <li>Oficinas recreativas</li>
+                            <li>Acompanhamento social</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-icon">💻</div>
+                        <h3 class="project-title">Informática</h3>
+                        <p class="project-description">Inclusão digital com cursos de informática básica para crianças, preparando para o mercado de trabalho.</p>
+                        <ul class="project-features">
+                            <li>Windows e Office</li>
+                            <li>Internet e Jogos Educativos</li>
+                            <li>Certificação</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="news-section" id="noticias">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Notícias e Eventos</h2>
+                    <p class="section-subtitle">Fique por dentro das novidades da ABID</p>
+                </div>
+                
+                <div class="news-grid">
+                    <article class="news-card featured">
+                        <div class="news-badge">Destaque</div>
+                        <div class="news-image">
+                            <img src="https://imprensamadureira.com.br/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-22-at-12.28.51-1.jpeg" alt="Vanderlan dá carro para ABID">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">22 de Dezembro, 2025</span>
+                                <span class="news-category">Notícias</span>
+                            </div>
+                            <h3 class="news-title">Senador Vanderlan Cardoso entrega veículo à ABID </h3>
+                            <p class="news-excerpt">O senador Vanderlan Cardoso entregou um veículo à ABID, fortalecendo as ações sociais da instituição. Nosso agradecimento pelo compromisso e apoio, que garantem mais mobilidade e alcance para atender quem mais precisa. Uma parceria essencial que transforma vidas e inspira o bem comum! 🚗🙏✨ </p>
+                            <a href="https://imprensamadureira.com.br/senador-vanderlan-cardoso-entrega-veiculo-a-abid-em-anapolis-go/" class="news-link" rel="external" target="_blank">Saiba mais →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="/placeholder.svg?height=300&width=500" alt="Novas turmas">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">24 de Dezembro, 2026</span>
+                                <span class="news-category">Cursos</span>
+                            </div>
+                            <h3 class="news-title">Novas Turmas de Música em 2026</h3>
+                            <p class="news-excerpt">A ABID anuncia a abertura de novas turmas para aulas de música. Vagas limitadas para violão, teclado e canto coral.</p>
+                            <a href="#" class="news-link">Leia mais →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="/placeholder.svg?height=300&width=500" alt="Formatura">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">5 de Dezembro, 2024</span>
+                                <span class="news-category">Conquistas</span>
+                            </div>
+                            <h3 class="news-title">Formatura da Turma de Corte e Costura</h3>
+                            <p class="news-excerpt">Celebramos a formatura de mais 25 alunas do curso de corte e costura. Muitas já iniciaram seus próprios negócios.</p>
+                            <a href="#" class="news-link">Leia mais →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="/placeholder.svg?height=300&width=500" alt="Campanha">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">1 de Dezembro, 2024</span>
+                                <span class="news-category">Ações Sociais</span>
+                            </div>
+                            <h3 class="news-title">Campanha de Natal Arrecada 2 Toneladas</h3>
+                            <p class="news-excerpt">Nossa campanha de Natal superou as expectativas, arrecadando mais de 2 toneladas de alimentos para famílias carentes.</p>
+                            <a href="#" class="news-link">Leia mais →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="/placeholder.svg?height=300&width=500" alt="Parceria">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">24 de Dezembro, 2026</span>
+                                <span class="news-category">Parcerias</span>
+                            </div>
+                            <h3 class="news-title">Nova Parceria com Empresas Locais</h3>
+                            <p class="news-excerpt">ABID firma parceria com empresas de Anápolis para oferecer estágios aos alunos dos cursos profissionalizantes.</p>
+                            <a href="#" class="news-link">Saiba mais →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section" id="galeria">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Galeria de Fotos</h2>
+                    <p class="section-subtitle">Momentos especiais dos nossos projetos e eventos</p>
+                </div>
+                
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="events">Eventos</button>
+                    <button class="filter-btn" data-filter="classes">Aulas</button>
+                    <button class="filter-btn" data-filter="community">Comunidade</button>
+                    <button class="filter-btn" data-filter="achievements">Conquistas</button>
+                </div>
+                
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-item" data-category="events">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Evento CIBEA">
+                        <div class="gallery-overlay">
+                            <h4>Evento CIBEA 2023</h4>
+                            <p>Nosso principal evento anual</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="classes">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Aula de música">
+                        <div class="gallery-overlay">
+                            <h4>Aula de Música</h4>
+                            <p>Desenvolvendo talentos musicais</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="classes">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Curso de costura">
+                        <div class="gallery-overlay">
+                            <h4>Curso de Costura</h4>
+                            <p>Capacitação profissional feminina</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="community">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Atividades para idosos">
+                        <div class="gallery-overlay">
+                            <h4>Atividades para Idosos</h4>
+                            <p>Promovendo saúde e bem-estar</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="classes">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Aula de informática">
+                        <div class="gallery-overlay">
+                            <h4>Aula de Informática</h4>
+                            <p>Inclusão digital para todos</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="events">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Ação social">
+                        <div class="gallery-overlay">
+                            <h4>Ação Social</h4>
+                            <p>Distribuição de cestas básicas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="achievements">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Formatura">
+                        <div class="gallery-overlay">
+                            <h4>Cerimônia de Formatura</h4>
+                            <p>Celebrando conquistas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="events">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Festa Junina">
+                        <div class="gallery-overlay">
+                            <h4>Festa Junina</h4>
+                            <p>Celebração comunitária</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="classes">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Coral infantil">
+                        <div class="gallery-overlay">
+                            <h4>Coral Infantil</h4>
+                            <p>Apresentação de fim de ano</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="community">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Equipe de voluntários">
+                        <div class="gallery-overlay">
+                            <h4>Equipe de Voluntários</h4>
+                            <p>O coração da ABID</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="achievements">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Exposição">
+                        <div class="gallery-overlay">
+                            <h4>Exposição de Trabalhos</h4>
+                            <p>Criações dos alunos de costura</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="community">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Jogos recreativos">
+                        <div class="gallery-overlay">
+                            <h4>Jogos Recreativos</h4>
+                            <p>Diversão para terceira idade</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="gallery-load-more">Carregar Mais Fotos</button>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses-section" id="cursos">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Cursos Oferecidos</h2>
+                    <p class="section-subtitle">Inscreva-se nos nossos cursos gratuitos</p>
+                </div>
+                
+                <div class="courses-grid">
+                    <div class="course-card featured">
+                        <div class="course-badge">Destaque</div>
+                        <div class="course-image">
+                            <img src="/placeholder.svg?height=200&width=350" alt="Curso de Música">
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">Música</h3>
+                            <p class="course-description">Aulas de violão, teclado, canto e teoria musical para todas as idades.</p>
+                            <div class="course-info">
+                                <span class="course-duration">⏱️ 6 meses</span>
+                                <span class="course-level">📊 Iniciante</span>
+                            </div>
+                            <a href="#contato" class="btn btn-primary">Inscreva-se</a>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="/placeholder.svg?height=200&width=350" alt="Curso de Costura">
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">Corte e Costura</h3>
+                            <p class="course-description">Aprenda técnicas profissionais de costura e modelagem.</p>
+                            <div class="course-info">
+                                <span class="course-duration">⏱️ 8 meses</span>
+                                <span class="course-level">📊 Iniciante a Avançado</span>
+                            </div>
+                            <a href="#contato" class="btn btn-primary">Inscreva-se</a>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="/placeholder.svg?height=200&width=350" alt="Curso de Informática">
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">Informática</h3>
+                            <p class="course-description">Curso completo de informática básica e intermediária com certificado.</p>
+                            <div class="course-info">
+                                <span class="course-duration">⏱️ 4 meses</span>
+                                <span class="course-level">📊 Básico a Intermediário</span>
+                            </div>
+                            <a href="#contato" class="btn btn-primary">Inscreva-se</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contato">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Entre em Contato</h2>
+                    <p class="section-subtitle">Estamos prontos para atender você</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Fale Conosco</h3>
+                        <p>Tem alguma dúvida ou quer conhecer nosso trabalho? Entre em contato!</p>
+                        
+                        <div class="contact-items">
+                            <div class="contact-item">
+                                <div class="contact-icon">📍</div>
+                                <div class="contact-details">
+                                    <h4>Endereço</h4>
+                                    <p>Anápolis, GO<br>Brasil</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">📧</div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <p>contato@abidanapolis.com.br</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">📱</div>
+                                <div class="contact-details">
+                                    <h4>Telefone</h4>
+                                    <p>(62) XXXX-XXXX</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                            </a>
+                            <a href="#" aria-label="Instagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                            <a href="#" aria-label="WhatsApp">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.520.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Assunto</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Selecione um assunto</option>
+                                <option value="inscricao">Inscrição em Cursos</option>
+                                <option value="cibea">Evento CIBEA</option>
+                                <option value="voluntario">Quero ser Voluntário</option>
+                                <option value="duvida">Dúvidas</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="/placeholder.svg?height=40&width=40" alt="Logo ABID">
+                        <span>ABID</span>
+                    </div>
+                    <p>Transformando vidas através da solidariedade desde 2000.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#projetos">Projetos</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#cursos">Sistema</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>Anápolis, GO</li>
+                        <li>contato@abidanapolis.com.br</li>
+                        <li>(62) XXXX-XXXX</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Redes Sociais</h4>
+                    <div class="footer-social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.520.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ABID - Associação Beneficente Irmãs Dorcas. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

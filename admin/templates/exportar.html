@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2>Gerar Lista de Presença (Excel)</h2>
+    <p>Selecione os filtros para gerar a planilha.</p>
+    
+    <form method="POST">
+        <label>Filtrar por Instrumento:</label>
+        <select name="instrumento">
+            <option value="Todos">Todos</option>
+            <option value="Teclado">Teclado</option>
+            <option value="Violão">Violão</option>
+            <option value="Bateria">Bateria</option>
+            <option value="Violino">Violino</option>
+        </select>
+
+        <label>Filtrar por Dia:</label>
+        <select name="dia_aula">
+            <option value="Todos">Todos</option>
+            <option value="Terça">Terça-feira</option>
+            <option value="Quinta">Quinta-feira</option>
+        </select>
+
+        <label>Filtrar por Período:</label>
+        <select name="periodo">
+            <option value="Todos">Todos</option>
+            <option value="Matutino">Matutino</option>
+            <option value="Vespertino">Vespertino</option>
+        </select>
+
+        <button type="submit" class="btn btn-green" style="width: 100%; margin-top: 15px;">📥 Baixar Excel</button>
+    </form>
+</div>
+{% endblock %}
