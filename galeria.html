@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABID - Associação Beneficente Irmãs Dorcas</title>
+    <meta name="description" content="Organização dedicada a ajudar aqueles que mais precisam por meio de ações solidárias e projetos comunitários em Anápolis, GO.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navegação -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="public/Abid-Logo.svg" alt="Logo ABID" class="logo-img">
+                    <span class="logo-text"></span>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="nav" id="mainNav">
+                    <a href="index.html#inicio" class="nav-link">Início</a>
+                    <a href="index.html#sobre" class="nav-link">Sobre</a>
+                    <a href="index.html#projetos" class="nav-link">Projetos</a>
+                    <a href="index.html#noticias" class="nav-link">Notícias</a>
+                    <a href="index.html#galeria" class="nav-link">Galeria</a>
+                    <a href="index.html#cursos" class="nav-link">Cursos</a>
+                    <a href="index.html#contato" class="nav-link">Contato</a>
+                </nav>
+                <a href="#inscricao" class="btn btn-primary">Entre em contato</a>
+                
+            </div>
+        </div>
+    </header>
+
+
+    
+        <!-- Gallery Section -->
+        <section class="gallery-section" id="galeria">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Galeria de Fotos</h2>
+                    <p class="section-subtitle">Momentos especiais dos nossos projetos e eventos</p>
+                </div>
+                <!-- filtro da galeria, n esta funcionando
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="events">Eventos</button>
+                    <button class="filter-btn" data-filter="classes">Aulas</button>
+                    <button class="filter-btn" data-filter="community">Comunidade</button>
+                    <button class="filter-btn" data-filter="achievements">Conquistas</button>
+                </div>
+            -->
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-item" data-category="events">
+                        <img src="public/imagens/crianças-img.jpg" alt="Evento CIBEA">
+                        <div class="gallery-overlay">
+                            <h4>Educação Infantil</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="classes">
+                        <img src="public/imagens/musica2.jpg" alt="Aula de música">
+                        <div class="gallery-overlay">
+                            <h4>Aula de Música</h4>
+                            <p>Desenvolvendo talentos musicais</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="classes">
+                        <img src="public/imagens/corte-costura1.jpg" alt="Curso de costura">
+                        <div class="gallery-overlay">
+                            <h4>Curso de Costura</h4>
+                            <p>Capacitação profissional feminina</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-20 no-zoom" data-category="community">
+                        <img src="public/imagens/grupo60mais2.jpg" alt="Atividades para idosos">
+                        <div class="gallery-overlay">
+                            <h4>Atividades para Idosos</h4>
+                            <p>Promovendo saúde e bem-estar</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="classes">
+                        <img src="public/imagens/infomratica1.jpg" alt="Aula de informática">
+                        <div class="gallery-overlay">
+                            <h4>Aula de Informática</h4>
+                            <p>Inclusão digital para todos</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="events">
+                        <img src="public/imagens/evento1.jpg" alt="Ação social">
+                        <div class="gallery-overlay">
+                            <h4>Confraternização</h4>
+                            <p>Confraternização e evento dos cursos da ABID</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="achievements">
+                        <img src="public/imagens/formatura1.jpg" alt="Formatura">
+                        <div class="gallery-overlay">
+                            <h4>Cerimônia de Formatura</h4>
+                            <p>Celebrando as conquistas dos mais jovens</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="events">
+                        <img src="public/imagens/bethe-shalom1.jpg" alt="Bethe Shalom">
+                        <div class="gallery-overlay">
+                            <h4>Bethe Shalom</h4>
+                            <p>Incentivando a educação</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item no-zoom position-top-0" data-category="classes">
+                        <img src="public/imagens/informatica2.jpg" alt="Informática">
+                        <div class="gallery-overlay">
+                            <h4>Informática</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="community">
+                        <img src="public/imagens/bethe-shalom2.jpg" alt="Equipe de voluntários">
+                        <div class="gallery-overlay">
+                            <h4>Nosso principal objetivo</h4>
+                            <p>Tornar a vida do cidadão mais digna</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-20" data-category="achievements">
+                        <img src="public/imagens/professor-ensinando.jpg" alt="Professor ensinando">
+                        <div class="gallery-overlay">
+                            <h4>Professores capacitados</h4>
+                            <p>Didáticas adequadas a cada público</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="community">
+                        <img src="public/imagens/professor-ensinando-2.jpg" alt="Jogos recreativos">
+                        <div class="gallery-overlay">
+                            <h4>Professores Renomados</h4>
+                            <p>Professores com várias formações atuantes em várias áreas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/atividade-recreatia.jpg" alt="atividade-recreatia.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Atividade Recreativa</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-20" data-category="others">
+                        <img src="public/imagens/bethe-shalom3.jpg" alt="bethe-shalom3.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Bethe Shalom</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-20" data-category="others">
+                        <img src="public/imagens/evento-escola.jpg" alt="evento escola">
+                        <div class="gallery-overlay">
+                            <h4>Evento Conscientizador</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-20" data-category="others">
+                        <img src="public/imagens/grupo60mais3.jpg" alt="capa-abid-carrossel.png">
+                        <div class="gallery-overlay">
+                            <h4>Grupo 60 +</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/corte-costura2.jpg" alt="corte-costura2.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Curso de Costura</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/corte-costura3.jpg" alt="corte-costura3.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Curso de Costura</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/escola-de-musica.jpg" alt="escola-de-musica.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Escola de Música</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-30" data-category="others">
+                        <img src="public/imagens/grupo60mais.jpg" alt="grupo60mais.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Grupo 60+</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/corte-costura4.jpg" alt="corte costura">
+                        <div class="gallery-overlay">
+                            <h4>Curso Corte Costura</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-0" data-category="others">
+                        <img src="public/imagens/menino-barraca-ação.jpg" alt="menino-barraca-ação.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Evento Comunitário</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item position-top-20" data-category="others">
+                        <img src="public/imagens/musica3.jpg" alt="musica3.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Música</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/musica4.jpg" alt="musica4.jpg">
+                        <div class="gallery-overlay">
+                            <h4>Música</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/educacao-infantil.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>Educação Infantil</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item no-zoom" data-category="others">
+                        <img src="public/imagens/grupo60mais4.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>60+</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/confraternizacao.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>Confraternização Do Curso</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/musica5.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>Música</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/bethe-shalom5.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>Evento Escolar</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/musica6.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>Música</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="others">
+                        <img src="public/imagens/educacao-infantil2.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>Educação Infantil</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="gallery-item " data-category="others">
+                        <img src="public/imagens/grupo60mais5.jpg" alt="voluntarios-abid.png">
+                        <div class="gallery-overlay">
+                            <h4>60+</h4>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+
+        <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="/placeholder.svg?height=40&width=40" alt="Logo ABID">
+                        <span>ABID</span>
+                    </div>
+                    <p>Transformando vidas através da solidariedade desde 2000.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#inicio">Início</a></li>
+                        <li><a href="index.html#sobre">Sobre</a></li>
+                        <li><a href="#index.html#projetos">Projetos</a></li>
+                        <li><a href="index.html#noticias">Notícias</a></li>
+                        <li><a href="#index.html#cursos">Cursos</a></li>
+                        
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>Anápolis, GO</li>
+                        <li>contato@abidanapolis.com.br</li>
+                        <li>(62) XXXX-XXXX</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Redes Sociais</h4>
+                    <div class="footer-social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.520.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ABID - Associação Beneficente Irmãs Dorcas. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>

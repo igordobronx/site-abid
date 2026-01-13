@@ -135,36 +135,61 @@ paginationBtns.forEach((btn) => {
   })
 })
 
-// Smooth Scroll
+// Smooth Scroll com destaque ao destino
+// Usamos IntersectionObserver para aplicar um efeito visual quando a seção alvo estiver visível.
+const anchorObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('anchor-highlight')
+      setTimeout(() => {
+        entry.target.classList.remove('anchor-highlight')
+      }, 900)
+      obs.unobserve(entry.target)
+    }
+  })
+}, { threshold: 0.6 })
+
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
-    e.preventDefault()
-    const target = document.querySelector(this.getAttribute("href"))
-    if (target) {
-      const headerOffset = 80
-      const elementPosition = target.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+    const href = this.getAttribute("href")
+    if (!href || href === "#") return
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      })
-    }
+    const target = document.querySelector(href)
+    if (!target) return
+
+    e.preventDefault()
+
+    // calcula offset considerando header fixo
+    const headerEl = document.getElementById('header')
+    const headerOffset = headerEl ? headerEl.offsetHeight : 80
+    const elementPosition = target.getBoundingClientRect().top
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+
+    // rolagem suave nativa
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
+
+    // observar o target para aplicar destaque quando ficar visível
+    anchorObserver.observe(target)
+
+    // fechar menu móvel se estiver aberto
+    if (mainNav && mainNav.classList.contains('active')) mainNav.classList.remove('active')
   })
 })
 
-// Form Submission
+// Form Submission (somente se o formulário existir)
 const contactForm = document.getElementById("contactForm")
 
-contactForm.addEventListener("submit", (e) => {
-  e.preventDefault()
+if (contactForm) {
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault()
 
-  // Aqui você pode adicionar a lógica para enviar o formulário
-  // Por exemplo, usando Fetch API para enviar para um servidor
+    // Aqui você pode adicionar a lógica para enviar o formulário
+    // Por exemplo, usando Fetch API para enviar para um servidor
 
-  alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
-  contactForm.reset()
-})
+    alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
+    contactForm.reset()
+  })
+}
 
 // Animations on Scroll
 const observerOptions = {

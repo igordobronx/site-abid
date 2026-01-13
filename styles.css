@@ -31,6 +31,11 @@
   --transition: all 0.3s ease;
 }
 
+/* Habilita smooth scrolling nativo para navegadores que suportam */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text-primary);
@@ -225,6 +230,14 @@ body {
   background-position: center;
 }
 
+/* Garantir que imagens internas preencham o slide corretamente */
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .hero-slide:nth-child(1) {
   background-image: url("/placeholder.svg?height=1080&width=1920");
 }
@@ -243,6 +256,18 @@ body {
 
 .hero-slide.active {
   opacity: 1;
+  transform: scale(1);
+}
+
+/* Animação usada ao navegar para um destino via âncora */
+.anchor-highlight {
+  animation: anchorPulse 0.9s cubic-bezier(.2,.9,.3,1);
+}
+
+@keyframes anchorPulse {
+  0% { transform: translateY(6px); opacity: 0; box-shadow: none; }
+  40% { transform: translateY(0); opacity: 1; box-shadow: 0 12px 30px rgba(15,118,110,0.08); }
+  100% { transform: translateY(0); opacity: 1; box-shadow: none; }
 }
 
 .hero-overlay {
@@ -253,9 +278,9 @@ body {
   bottom: 0;
   background: linear-gradient(
     135deg,
-    rgba(15, 118, 110, 0.92) 0%,
-    rgba(19, 78, 74, 0.88) 50%,
-    rgba(217, 119, 6, 0.85) 100%
+    rgba(15, 118, 110, 0.55) 0%,
+    rgba(19, 78, 74, 0.45) 50%,
+    rgba(217, 119, 6, 0.35) 100%
   );
   z-index: 1;
 }
@@ -773,6 +798,37 @@ body {
   transform: scale(1.05);
 }
 
+/* Classe para remover zoom em imagens mal enquadradas */
+.gallery-item.no-zoom:hover img,
+.gallery-item.no-zoom img {
+  transform: none !important;
+}
+
+/* Classe utilitária para ajustar o ponto de enquadramento (usar quando o foco da imagem está no topo) */
+.gallery-item.position-top img {
+  object-position: 50% 0%;
+}
+
+/* Utilitários para ajustar o deslocamento vertical do foco da imagem */
+.gallery-item.position-top-0 img {
+  object-position: 50% 0%;
+}
+.gallery-item.position-top-10 img {
+  object-position: 50% 10%;
+}
+.gallery-item.position-top-20 img {
+  object-position: 50% 20%;
+}
+.gallery-item.position-top-30 img {
+  object-position: 50% 30%;
+}
+.gallery-item.position-top-40 img {
+  object-position: 50% 40%;
+}
+.gallery-item.position-top-50 img {
+  object-position: 50% 50%;
+}
+
 .gallery-overlay h4 {
   color: white;
   font-size: 18px;
@@ -1021,6 +1077,81 @@ body {
   min-height: 120px;
 }
 
+/* Novo bloco de contato estilizado */
+.contact-card {
+  background-color: white;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  align-items: center;
+}
+
+.contact-card h3 {
+  font-size: 28px;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.contact-card p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.contact-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+.contact-list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.contact-list .contact-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  color: white;
+  border-radius: 10px;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.contact-card-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 968px) {
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+  .contact-card-right {
+    order: -1;
+  }
+}
+
 /* Footer */
 .footer {
   background-color: var(--text-primary);
@@ -1154,4 +1285,232 @@ body {
   .hero-subtitle {
     font-size: 18px;
   }
+}
+
+.text-design {
+  text-decoration: none;
+}
+
+.icon-contact {
+  height: 25px;
+}
+
+.position-top-20 img {
+  object-position: 50% 20%;
+}
+
+.gallery-item.position-top img {
+  object-position: 50% 0%;
+}
+
+/* Utilitários para ajustar o deslocamento vertical do foco da imagem */
+.position-top-0 img {
+  object-position: 50% 0%;
+}.position-top-10 img {
+  object-position: 50% 10%;
+}.position-top-20 img {
+  object-position: 50% 20%;
+  object-position: 50% 30%;
+}.position-top-40 img {
+  object-position: 50% 40%;
+}.position-top-50 img {
+  object-position: 50% 50%;
+}
+
+/* Regras responsivas adicionais para celulares */
+@media (max-width: 600px) {
+  :root {
+    --container-padding: 12px;
+  }
+
+  .container {
+    padding: 0 var(--container-padding);
+    max-width: 1000px;
+  }
+
+  /* Header */
+  .header-content {
+    height: 64px;
+    gap: 12px;
+    padding: 0 8px;
+  }
+
+  .logo-img {
+    width: 44px;
+    height: 44px;
+    margin-left: 0;
+    margin-right: 8px;
+  }
+
+  .nav {
+    top: 64px; /* alinhamento com altura reduzida do header */
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 16px;
+    padding: 8px 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+    z-index: 1200;
+  }
+
+  .header-content > .btn {
+    display: none;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 100px 12px 48px;
+    min-height: 70vh;
+  }
+
+  .hero-title {
+    font-size: 28px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    padding: 0 6px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    margin-bottom: 20px;
+    padding: 0 8px;
+  }
+
+  .hero-indicators {
+    bottom: 18px;
+    gap: 8px;
+  }
+
+  /* Ajustes de seções para empilhar */
+  .about-grid,
+  .projects-grid,
+  .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* Melhorias específicas para a seção 'Sobre' em telas pequenas */
+  .about-grid {
+    align-items: start;
+  }
+
+  .about-image {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .about-content {
+    padding: 0;
+  }
+
+  /* Forçar imagem acima do texto e maior destaque no mobile */
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-image {
+    order: -1;
+    align-self: stretch;
+  }
+
+  .about-image img {
+    min-height: 180px;
+    max-height: 60vh;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Galeria: uma coluna e gaps menores */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/3;
+    border-radius: 10px;
+  }
+
+  /* Contato: em coluna única */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  /* Footer ajustes */
+  .footer {
+    padding: 40px 12px 24px;
+  }
+
+  .footer-grid {
+    gap: 24px;
+  }
+
+  /* Diminuir espaçamento geral em telas pequenas */
+  .section-header { margin-bottom: 36px; }
+  .section-title { font-size: 28px; }
+  .section-subtitle { font-size: 14px; }
+
+  /* Botões maiores devem reduzir padding para caber melhor */
+  .btn { padding: 10px 16px; }
+
+  /* Garantir imagens dentro de cards não excedam a tela */
+  img { max-width: 100%; height: auto; }
+}
+
+/* Ajustes para dispositivos móveis maiores / tablets para garantir 'Sobre' proporcional */
+@media (max-width: 900px) {
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .about-image {
+    order: -1;
+    width: 100%;
+    margin: 0 0 12px 0;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: auto;
+    max-height: 55vh;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .about-content {
+    padding: 0 4px;
+  }
+
+  .about-content h3 { font-size: 20px; }
+  .about-content p { font-size: 15px; line-height: 1.7; }
 }
