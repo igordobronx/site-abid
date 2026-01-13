@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 30px; border-left: 5px solid var(--primary);">
+    <h2 style="margin-bottom: 10px;"><i class="fa-solid fa-plus-circle"></i> Adicionar Opção</h2>
+    <p style="color: #6b7280; margin-bottom: 20px;">Cadastre novas opções para aparecerem nos formulários de matrícula.</p>
+
+    <form method="POST" style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 200px;">
+            <label>Tipo de Cadastro</label>
+            <select name="tipo">
+                <option value="curso">Instrumento / Curso</option>
+                <option value="periodo">Período (Ex: Matutino)</option>
+                <option value="dia">Dia da Aula</option>
+                <option value="professor">Professor</option>
+            </select>
+        </div>
+        <div style="flex: 2; min-width: 300px;">
+            <label>Nome / Descrição</label>
+            <input type="text" name="valor" placeholder="Ex: Violão, segunda-feira, Prof. Adriel..." required>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit" style="height: 42px; margin-bottom: 1px;">
+                <i class="fa-solid fa-check"></i> Adicionar
+            </button>
+        </div>
+    </form>
+</div>
+
+<h3 style="margin-bottom: 20px; font-size: 1.2rem; color: #374151;"><i class="fa-solid fa-list-check"></i> Gerenciar Opções Atuais</h3>
+
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px;">
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="margin-top: 0; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 10px;">
+            <i class="fa-solid fa-guitar"></i> Cursos / Instrumentos
+        </h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for c in cursos %}
+                <li style="display:flex; justify-content:space-between; align-items:center; padding: 10px 0; border-bottom: 1px dashed #eee;">
+                    <span style="font-weight: 500;">{{ c.nome }}</span>
+                    <form method="POST" action="{{ url_for('delete_setting', tipo='curso', item_id=c.id) }}" style="margin:0;" onsubmit="return confirm('Excluir este curso?');">
+                        <button class="btn btn-sm" style="background:none; border:none; color:#9ca3af; cursor:pointer;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='#9ca3af'">
+                            <i class="fa-solid fa-trash-can fa-lg"></i>
+                        </button>
+                    </form>
+                </li>
+            {% else %}
+                <li style="color: #9ca3af; font-style: italic; padding: 10px 0;">Nenhum cadastrado.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="margin-top: 0; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 10px;">
+            <i class="fa-solid fa-chalkboard-user"></i> Professores
+        </h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for prof in professores %}
+                <li style="display:flex; justify-content:space-between; align-items:center; padding: 10px 0; border-bottom: 1px dashed #eee;">
+                    <span style="font-weight: 500;">{{ prof.nome }}</span>
+                    <form method="POST" action="{{ url_for('delete_setting', tipo='professor', item_id=prof.id) }}" style="margin:0;" onsubmit="return confirm('Excluir este professor?');">
+                        <button class="btn btn-sm" style="background:none; border:none; color:#9ca3af; cursor:pointer;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='#9ca3af'">
+                            <i class="fa-solid fa-trash-can fa-lg"></i>
+                        </button>
+                    </form>
+                </li>
+            {% else %}
+                <li style="color: #9ca3af; font-style: italic; padding: 10px 0;">Nenhum cadastrado.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="margin-top: 0; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 10px;">
+            <i class="fa-regular fa-calendar"></i> Dias da Aula
+        </h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for d in dias %}
+                <li style="display:flex; justify-content:space-between; align-items:center; padding: 10px 0; border-bottom: 1px dashed #eee;">
+                    <span>{{ d.nome }}</span>
+                    <form method="POST" action="{{ url_for('delete_setting', tipo='dia', item_id=d.id) }}" style="margin:0;" onsubmit="return confirm('Excluir este dia?');">
+                        <button class="btn btn-sm" style="background:none; border:none; color:#9ca3af; cursor:pointer;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='#9ca3af'">
+                            <i class="fa-solid fa-trash-can fa-lg"></i>
+                        </button>
+                    </form>
+                </li>
+            {% else %}
+                <li style="color: #9ca3af; font-style: italic; padding: 10px 0;">Nenhum cadastrado.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="margin-top: 0; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 10px;">
+            <i class="fa-solid fa-clock"></i> Períodos
+        </h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for p in periodos %}
+                <li style="display:flex; justify-content:space-between; align-items:center; padding: 10px 0; border-bottom: 1px dashed #eee;">
+                    <span>{{ p.nome }}</span>
+                    <form method="POST" action="{{ url_for('delete_setting', tipo='periodo', item_id=p.id) }}" style="margin:0;" onsubmit="return confirm('Excluir este período?');">
+                        <button class="btn btn-sm" style="background:none; border:none; color:#9ca3af; cursor:pointer;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='#9ca3af'">
+                            <i class="fa-solid fa-trash-can fa-lg"></i>
+                        </button>
+                    </form>
+                </li>
+            {% else %}
+                <li style="color: #9ca3af; font-style: italic; padding: 10px 0;">Nenhum cadastrado.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+{% endblock %}

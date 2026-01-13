@@ -2,43 +2,50 @@
 
 {% block content %}
 <div class="card">
-    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
         <h2>Alunos Matriculados</h2>
-        <form action="{{ url_for('index') }}" method="get" style="display: flex; gap: 5px;">
-            <input type="text" name="q" placeholder="Buscar aluno..." style="width: 200px; margin: 0;">
-            <button class="btn">Buscar</button>
+        <form action="{{ url_for('index') }}" method="get" style="display: flex; gap: 10px;">
+            <input type="text" name="q" placeholder="Buscar por nome..." style="width: 250px; margin: 0;">
+            <button class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
             {% if request.args.get('q') %}
-                <a href="{{ url_for('index') }}" class="btn btn-red">Limpar</a>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Limpar</a>
             {% endif %}
         </form>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Instrumento</th>
-                <th>Dia/Período</th>
-                <th>Responsável Principal</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for aluno in alunos %}
-            <tr>
-                <td>{{ aluno.nome }}</td>
-                <td>{{ aluno.instrumento }}</td>
-                <td>{{ aluno.dia_aula }} - {{ aluno.periodo }}</td>
-                <td>{{ aluno.resp1_nome }} <br><small>{{ aluno.resp1_tel }}</small></td>
-                <td>
-                    <a href="{{ url_for('ver_aluno', id=aluno.id) }}" class="btn" style="font-size: 0.8em;">Ver</a>
-                    <a href="{{ url_for('editar_aluno', id=aluno.id) }}" class="btn" style="font-size: 0.8em; background: #ffc107; color: #000;">Editar</a>
-                </td>
-            </tr>
-            {% else %}
-            <tr><td colspan="5" style="text-align: center;">Nenhum aluno encontrado.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Aluno</th>
+                    <th>Instrumento</th>
+                    <th>Horário</th>
+                    <th>Professor</th>
+                    <th>Contato Responsável</th>
+                    <th style="text-align: right;">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aluno in alunos %}
+                <tr>
+                    <td style="font-weight: 500;">{{ aluno.nome }}</td>
+                    <td><span style="background: #e0e7ff; color: #4338ca; padding: 4px 8px; border-radius: 4px; font-size: 0.8em;">{{ aluno.instrumento }}</span></td>
+                    <td>{{ aluno.dia_aula }} <span style="color: #9ca3af;">•</span> {{ aluno.periodo }}</td>
+                    <td>{{ aluno.professor or '-' }}</td>
+                    <td>
+                        <div style="font-size: 0.9em; font-weight: 500;">{{ aluno.resp1_nome }}</div>
+                        <div style="color: #6b7280; font-size: 0.8em;"><i class="fa-brands fa-whatsapp"></i> {{ aluno.resp1_tel }}</div>
+                    </td>
+                    <td style="text-align: right;">
+                        <a href="{{ url_for('ver_aluno', id=aluno.id) }}" class="btn btn-secondary btn-sm" title="Ver Detalhes"><i class="fa-regular fa-eye"></i></a>
+                        <a href="{{ url_for('editar_aluno', id=aluno.id) }}" class="btn btn-secondary btn-sm" style="color: var(--warning); border-color: var(--warning);" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="text-align: center; padding: 30px; color: #9ca3af;">Nenhum aluno encontrado no sistema.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}
