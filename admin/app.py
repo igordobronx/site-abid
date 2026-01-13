@@ -6,18 +6,40 @@ import pandas as pd
 from datetime import datetime
 from functools import wraps
 from sqlalchemy import text
+from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import timedelta
 
 # Configuração Inicial
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///escola.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.secret_key = os.environ.get('SECRET_KEY', 'charlesoliveiracampeao')
+# Configuração de Segurança de Sessão
+app.secret_key = os.environ.get('SECRET_KEY', 't(c)a1c2m3j4p5d6g7b8r9r10')
+app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(minutes=30) # Desloga após 30 min inativo
+app.config['SESSION_COOKIE_SECURE'] = True  # Só envia cookie se tiver HTTPS (Cadeado)
+app.config['SESSION_COOKIE_HTTPONLY'] = True # Impede que JavaScript roube o cookie
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax' # Protege contra links maliciosos externos
 
 db = SQLAlchemy(app)
 
 # Simple session-based auth: credentials via env or defaults
 ADMIN_USER = os.environ.get('ADMIN_USER', 'abidsolidario')
-ADMIN_PASS = os.environ.get('ADMIN_PASS', 'abidmadureira2000@')
+ADMIN_HASH = os.environ.get('ADMIN_HASH', 'scrypt:32768:8:1$geLIM2ks5yFvVnvO$75074eeebb4168098432aab90cfb9169c0e48c75424027b3972ceb06e7d05b1f524ebf2ed8e3a371ea0d5c992868985d8b43dd12fe96d31d1f00712724f16553') # Vamos gerar o seu hash real abaixo
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        user = request.form.get('username')
+        pwd = request.form.get('password')
+        
+        # Verifica se o usuário bate E se a senha bate com o Hash
+        if user == ADMIN_USER and check_password_hash(ADMIN_HASH, pwd):
+            session.permanent = True # Ativa o tempo limite de 30 min
+            session['logged_in'] = True
+            flash('Login realizado com sucesso.', 'success')
+            return redirect(url_for('index'))
+            
+        flash('Credenciais inválidas.', 'danger')
+    return render_template('login.html')
 
 # --- MODELO DO BANCO DE DADOS ---
 class Aluno(db.Model):
